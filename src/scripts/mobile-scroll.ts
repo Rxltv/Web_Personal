@@ -20,8 +20,8 @@
   const clamp = (value: number, min: number, max: number) =>
     Math.min(Math.max(value, min), max);
 
-  const easeOutCubic = (value: number) =>
-    1 - Math.pow(1 - value, 3);
+  const smoothstep = (value: number) =>
+    value * value * (3 - 2 * value);
 
   let ticking = false;
   let active = window.innerWidth < 1024;
@@ -37,11 +37,14 @@
   };
 
   const applyProgress = (progress: number) => {
-    const profileProgress = clamp((progress - 0.08) / 0.62, 0, 1);
-    const easedProfile = easeOutCubic(profileProgress);
-    const profileShift = -62 * easedProfile;
-    const profileScale = 1 - 0.12 * easedProfile;
-    const profileOpacity = 1 - easedProfile;
+    const profileMoveProgress = clamp((progress - 0.04) / 0.76, 0, 1);
+    const easedMove = smoothstep(profileMoveProgress);
+    const profileShift = -68 * easedMove;
+    const profileScale = 1 - 0.08 * easedMove;
+
+    const profileFadeProgress = clamp((progress - 0.16) / 0.64, 0, 1);
+    const easedFade = smoothstep(profileFadeProgress);
+    const profileOpacity = 1 - easedFade;
 
     profile.style.setProperty('--profile-shift-x', `${profileShift}vw`);
     profile.style.setProperty('--profile-scale', profileScale.toString());
@@ -53,10 +56,10 @@
       profile.classList.remove('profile-is-hidden');
     }
 
-    const introProgress = clamp((progress - 0.14) / 0.52, 0, 1);
-    const easedIntro = easeOutCubic(introProgress);
+    const introProgress = clamp((progress - 0.02) / 0.48, 0, 1);
+    const easedIntro = smoothstep(introProgress);
     const introOpacity = easedIntro;
-    const introY = 20 * (1 - easedIntro);
+    const introY = 6 * (1 - easedIntro);
 
     intro.style.setProperty('--intro-opacity', introOpacity.toString());
     intro.style.setProperty('--intro-y', `${introY}svh`);

@@ -265,7 +265,7 @@ body::before {
     order: 1;
     position: relative;
     width: 100%;
-    height: 150svh;
+    height: 175svh;
     margin: 0;
   }
 
@@ -311,7 +311,7 @@ body::before {
     width: 100%;
     height: auto;
     overflow: visible;
-    margin-top: -52svh;
+    margin-top: -64svh;
     padding: 0 1.25rem 5rem;
     pointer-events: none;
   }
@@ -335,7 +335,7 @@ body::before {
   }
 
   .showcase-grid {
-    margin-top: clamp(3rem, 10vw, 4.5rem);
+    margin-top: clamp(6rem, 15svh, 8.5rem);
     pointer-events: auto;
   }
 
@@ -362,7 +362,7 @@ body::before {
     transform:
       translate3d(
         0,
-        var(--intro-y, 20svh),
+        var(--intro-y, 6svh),
         0
       );
   }
