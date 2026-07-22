@@ -1,0 +1,100 @@
+---
+import { PROFILE, ROLES, SOCIAL_CONNECTIONS } from '../../data/portfolio';
+import RolePill from './RolePill.astro';
+import SocialConnection from './SocialConnection.astro';
+---
+
+<aside
+  class="discord-card"
+  style="background: var(--dc-surface); color: var(--dc-text-primary);"
+  aria-label="Perfil de Discord"
+>
+  {PROFILE.banner ? (
+  <div class="discord-banner" aria-hidden="true">
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-hidden="true"
+      class="discord-banner-video"
+    >
+      <source src={PROFILE.banner} type="video/webm" />
+    </video>
+  </div>
+  ) : (
+  <div class="discord-banner" aria-hidden="true" />
+  )}
+
+  <div class="discord-avatar-wrapper px-5">
+    <div class="relative inline-block">
+      <img
+        src={PROFILE.avatar}
+        alt="Avatar de Gateux"
+        width="192"
+        height="192"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="rounded-full object-cover border-[4px]"
+        style="border-color: var(--dc-surface); width: 92px; height: 92px;"
+      />
+      <span
+        class="online-dot"
+        aria-label="Conectado"
+        role="status"
+      />
+    </div>
+  </div>
+
+  <div class="px-5 mt-3">
+    <div class="flex items-center gap-2">
+      <h2 class="text-xl font-bold leading-tight" style="color: var(--dc-text-primary);">
+        {PROFILE.displayName}
+      </h2>
+      <span class="text-base" aria-hidden="true">🐱</span>
+    </div>
+    <p class="text-sm leading-tight mt-0.5" style="color: var(--dc-text-secondary);">
+      @{PROFILE.username} · {PROFILE.pronouns}
+    </p>
+  </div>
+
+  <div class="px-5 mt-3">
+    <p class="text-sm leading-relaxed" style="color: var(--dc-text-secondary);">
+      {PROFILE.bio}
+    </p>
+  </div>
+
+  <div class="mx-5 my-3" style="height: 1px; background: var(--dc-divider);" role="separator" />
+
+  <div class="px-5">
+    <h3 class="text-xs uppercase tracking-wider font-semibold mb-2" style="color: var(--dc-text-muted);">
+      Roles
+    </h3>
+    <div class="flex flex-wrap gap-1.5" role="list" aria-label="Roles y habilidades">
+      {ROLES.map((role) => (
+        <RolePill label={role.label} color={role.color} />
+      ))}
+    </div>
+  </div>
+
+  <div class="mx-5 my-3" style="height: 1px; background: var(--dc-divider);" role="separator" />
+
+  <div class="px-5 discord-connections">
+    <h3 class="text-xs uppercase tracking-wider font-semibold mb-2" style="color: var(--dc-text-muted);">
+      Conexiones
+    </h3>
+    <div class="flex flex-col gap-px">
+      {SOCIAL_CONNECTIONS.map((conn) => (
+        <SocialConnection
+          platform={conn.platform}
+          username={conn.username}
+          url={conn.url}
+          icon={conn.icon}
+        />
+      ))}
+    </div>
+  </div>
+
+</aside>

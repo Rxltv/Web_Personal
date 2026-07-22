@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DiscordProfileCard from '../components/discord/DiscordProfileCard.astro';
+import IntroBlock from '../components/portfolio/IntroBlock.astro';
+import ShowcaseGrid from '../components/portfolio/ShowcaseGrid.astro';
+---
+
+<BaseLayout>
+  <main class="portfolio-shell">
+    <section class="content-panel">
+      <div class="content-inner">
+        <IntroBlock />
+        <ShowcaseGrid />
+      </div>
+    </section>
+
+    <aside
+      id="profile-stage"
+      class="profile-stage"
+      aria-label="Perfil personal"
+    >
+      <div class="profile-sticky">
+        <div
+          id="profile-motion"
+          class="profile-motion"
+        >
+          <DiscordProfileCard />
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script is:inline src="/scripts/mobile-scroll.js"></script>
+</BaseLayout>

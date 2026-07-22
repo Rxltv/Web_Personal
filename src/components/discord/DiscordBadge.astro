@@ -1,0 +1,47 @@
+---
+export interface Props {
+  type: 'hypesquad' | 'nitro';
+}
+const { type } = Astro.props;
+---
+
+{
+  type === 'hypesquad' && (
+    <svg
+      class="badge-svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-label="HypeSquad"
+      role="img"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="6" fill="#5865f2" />
+      <path
+        d="M12 6l2.5 5 5.5.8-4 3.9.9 5.5L12 18.5 7.1 21.2l.9-5.5-4-3.9L9.5 11 12 6z"
+        fill="white"
+      />
+    </svg>
+  )
+}
+{
+  type === 'nitro' && (
+    <svg
+      class="badge-svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-label="Nitro"
+      role="img"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="6" fill="#313338" />
+      <path
+        d="M12 4l2.5 3.5L17 6l-1.5 4.5L19 12l-4.5 1.5L17 18l-3.5-2.5L12 20l-1.5-4.5L7 18l1.5-4.5L4 12l4.5-1.5L7 6l3.5 1.5L12 4z"
+        fill="url(#nitro-gradient)"
+      />
+      <defs>
+        <linearGradient id="nitro-gradient" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#ff73fa" />
+          <stop offset="1" stop-color="#ffc0cb" />
+        </linearGradient>
+      </defs>
+    </svg>
+  )
+}

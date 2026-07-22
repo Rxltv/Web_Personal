@@ -1,0 +1,35 @@
+---
+import type { Experience } from '../../data/portfolio';
+
+export interface Props {
+  experience: Experience;
+}
+
+const { experience } = Astro.props;
+---
+
+<div class="timeline relative pb-8 last:pb-0">
+  <div class="timeline-dot" aria-hidden="true" />
+  <div class="pl-2">
+    <h3 class="text-base font-semibold leading-snug">{experience.role}</h3>
+    <p class="text-sm font-medium mt-0.5" style="color: var(--color-text-secondary);">
+      {experience.institution}
+    </p>
+    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1">
+      <time class="text-xs" style="color: var(--color-text-secondary);">
+        {experience.date}
+      </time>
+      {experience.modality && (
+        <>
+          <span class="text-xs" style="color: var(--color-text-secondary);" aria-hidden="true">·</span>
+          <span class="text-xs" style="color: var(--color-text-secondary);">
+            {experience.modality}
+          </span>
+        </>
+      )}
+    </div>
+    <p class="mt-2 text-sm leading-relaxed" style="color: var(--color-text-secondary);">
+      {experience.description}
+    </p>
+  </div>
+</div>

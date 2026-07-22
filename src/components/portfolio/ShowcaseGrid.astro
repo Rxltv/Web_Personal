@@ -1,0 +1,25 @@
+---
+import { PROJECTS, CERTIFICATES } from '../../data/portfolio';
+import SectionHeading from '../common/SectionHeading.astro';
+import ProjectCard from './ProjectCard.astro';
+import CertificateCard from './CertificateCard.astro';
+---
+
+<div class="showcase-grid">
+  <div class="showcase-col">
+    <SectionHeading tag="h2" text="Proyectos" accent="violet" />
+    {PROJECTS.map((project) => (
+      <div class="card-cell">
+        <ProjectCard project={project} />
+      </div>
+    ))}
+  </div>
+  <div class="showcase-col">
+    <h2 class="section-accent amber text-2xl font-bold tracking-tight text-[var(--color-text-primary)] mb-6">Certificados</h2>
+    {CERTIFICATES.map((cert) => (
+      <div class="card-cell">
+        <CertificateCard certificate={cert} />
+      </div>
+    ))}
+  </div>
+</div>

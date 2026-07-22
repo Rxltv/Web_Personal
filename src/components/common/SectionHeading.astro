@@ -1,0 +1,21 @@
+---
+export interface Props {
+  tag?: 'h2' | 'h3';
+  text: string;
+  accent?: 'violet' | 'amber';
+}
+
+const { tag = 'h2', text, accent = 'violet' } = Astro.props;
+---
+
+{
+  tag === 'h2' ? (
+    <h2 class={`section-accent ${accent} text-2xl font-bold tracking-tight text-[var(--color-text-primary)] mb-6`}>
+      {text}
+    </h2>
+  ) : (
+    <h3 class={`section-accent ${accent} text-lg font-semibold tracking-tight text-[var(--color-text-primary)] mb-4`}>
+      {text}
+    </h3>
+  )
+}
