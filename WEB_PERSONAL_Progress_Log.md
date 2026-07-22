@@ -178,3 +178,61 @@ JSON-LD válido, analizado correctamente con Python: name, url, sameAs presentes
 ### Siguiente fase
 
 Workflow de GitHub Pages para build + deploy en rama `gh-pages`.
+
+---
+
+## Fase: Workflow GitHub Pages — 2026-07-22
+
+**Rama:** `ci/github-pages-deploy`
+**Objetivo:** Crear workflow de despliegue automático a GitHub Pages
+
+### Workflow creado
+
+- `.github/workflows/deploy.yml`
+
+### Acciones utilizadas
+
+- `actions/checkout@v7` — checkout del repositorio
+- `withastro/action@v6` — instala dependencias, ejecuta build y sube el artifact
+- `actions/deploy-pages@v5` — despliega el artifact a GitHub Pages
+
+### Eventos que activan el despliegue
+
+- `push` en rama `main`
+- `workflow_dispatch` (manual)
+
+### Permisos configurados
+
+- `contents: read`
+- `pages: write`
+- `id-token: write`
+
+### Concurrencia
+
+- Grupo `github-pages` con `cancel-in-progress: false` (no cancela despliegues en curso)
+
+### Validaciones ejecutadas
+
+```bash
+npm run check   # 0 errors, 0 warnings, 0 hints
+npm run build   # 2 páginas, 0 errores
+git diff --check  # sin errores de whitespace
+```
+
+### Archivos creados
+
+- `.github/workflows/deploy.yml`
+
+### No modificados
+
+- `package.json`, `package-lock.json`, `astro.config.mjs`, `src/`, `public/` — sin cambios
+
+### Pendientes
+
+- [ ] Crear repositorio remoto (`origin`) si no existe
+- [ ] Configurar GitHub Pages en Settings → Pages → Source: "GitHub Actions"
+- [ ] Hacer push de la rama `main` (con todos los cambios)
+- [ ] Verificar URL pública: `https://rxltv.github.io/Web_Personal/`
+- [ ] Comprobar que canonical, OG, JSON-LD son correctos en producción
+- [ ] Limpieza de archivos sin uso (componentes no utilizados, placeholders, `img/`)
+- [ ] Actualizar README para reflejar estado actual
