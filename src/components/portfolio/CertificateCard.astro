@@ -1,5 +1,6 @@
 ---
 import type { Certificate } from '../../data/portfolio';
+import { withBase } from '../../lib/paths';
 
 export interface Props {
   certificate: Certificate;
@@ -11,7 +12,7 @@ const { certificate } = Astro.props;
 <article class="cert-card">
   <div class="cert-card-image">
     {certificate.image ? (
-      <img src={certificate.image} alt="" width="600" height="600" loading="lazy" decoding="async" />
+      <img src={withBase(certificate.image)} alt="" width="600" height="600" loading="lazy" decoding="async" />
     ) : (
       <div class="placeholder">
         <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--accent-amber)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" opacity="0.35">

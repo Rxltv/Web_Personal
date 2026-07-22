@@ -9,9 +9,7 @@ export const SITE = {
   ogLocale: 'es_PE',
   themeColor: '#0b0b0c',
 
-  // TODO: Set your actual domain before publishing.
-  // Example: 'https://nicolasvilca.com'
-  siteUrl: '',
+  siteUrl: 'https://rxltv.github.io/Web_Personal/',
 
   // Twitter handle (without @)
   twitterHandle: '',
@@ -24,7 +22,6 @@ export const SITE = {
     instagram: 'https://www.instagram.com/rxltv0',
   },
 
-  // Profile images — replace with real paths when files exist
-  avatar: '/images/profile/perfil.webp',
-  banner: '/images/profile/banner.webm',
+  avatar: 'images/profile/perfil.webp',
+  banner: 'images/profile/banner.webm',
 } as const;

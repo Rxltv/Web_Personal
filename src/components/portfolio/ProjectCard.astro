@@ -1,5 +1,6 @@
 ---
 import type { Project } from '../../data/portfolio';
+import { withBase } from '../../lib/paths';
 
 export interface Props {
   project: Project;
@@ -18,7 +19,7 @@ const { project } = Astro.props;
   >
     <div class="project-card-image">
       {project.image ? (
-        <img src={project.image} alt="" width="600" height="600" loading="lazy" decoding="async" />
+        <img src={withBase(project.image)} alt="" width="600" height="600" loading="lazy" decoding="async" />
       ) : (
         <div class="placeholder">
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent-violet)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" opacity="0.4">

@@ -1,15 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
 ---
 
 <BaseLayout title="Página no encontrada — Nicolas Vilca">
-  <div class="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+  <div id="main-content" class="min-h-screen flex flex-col items-center justify-center px-6 text-center">
     <h1 class="text-6xl font-bold tracking-tight">404</h1>
     <p class="mt-4 text-lg" style="color: var(--color-text-secondary);">
       Página no encontrada
     </p>
     <a
-      href="/"
+      href={withBase('')}
       class="mt-6 inline-flex items-center gap-2 text-sm font-medium transition-opacity duration-[var(--transition-fast)] hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-text-primary)] rounded"
     >
       ← Volver al inicio

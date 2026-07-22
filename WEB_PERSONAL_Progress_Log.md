@@ -85,3 +85,96 @@ npm run build   # 2 páginas construidas, 0 errores
 - [ ] Comprobar la animación móvil en Firefox (navegador principal del usuario)
 - [ ] Añadir imagen real del certificado cuando exista (campo `image` ya preparado)
 - [ ] Decidir plataforma de despliegue
+
+---
+
+## Fase: GitHub Pages readiness — 2026-07-22
+
+**Rama:** `fix/github-pages-readiness`
+**Objetivo:** Preparar el sitio para publicación en `https://rxltv.github.io/Web_Personal/`
+
+### Configuración site/base
+
+- `astro.config.mjs`: añadido `site: 'https://rxltv.github.io'`, `base: '/Web_Personal/'`
+- `src/config/site.ts`: `siteUrl` cambiado de `''` a `'https://rxltv.github.io/Web_Personal/'`
+
+### Rutas corregidas
+
+Estrategia: almacenar rutas lógicas sin `/` inicial en los datos, resolver con `withBase()` en el componente que renderiza.
+
+- `src/lib/paths.ts` — creado con `withBase()` y `absoluteUrl()`
+- `src/config/site.ts`: rutas normalizadas a `images/profile/perfil.webp`, `images/profile/banner.webm`
+- `src/data/portfolio.ts`: mismas rutas normalizadas + `images/projects/logo_texdock.webp`
+- `DiscordProfileCard.astro`: `withBase()` en avatar `<img>` y banner `<source>`
+- `ProjectCard.astro`: `withBase()` en imagen de proyecto
+- `CertificateCard.astro`: `withBase()` en imagen de certificado
+- `BaseLayout.astro`: `withBase('/favicon.svg')`, `absoluteUrl()` para og:image y JSON-LD image
+
+### JSON-LD reparado
+
+Causa raíz: `JSON.stringify(...)` se ejecutaba dentro del template Astro sin variable intermedia, y faltaba `set:html` para inyectar el JSON como HTML. Solución: extraer `structuredData` al frontmatter y usar `<script set:html={JSON.stringify(structuredData)}>`.
+
+### Canonical / Open Graph
+
+- canonical: `https://rxltv.github.io/Web_Personal/` (siempre presente, sin condición)
+- og:url: siempre presente
+- og:image: `https://rxltv.github.io/Web_Personal/images/og-image.png` (absoluta)
+- favicon: `/Web_Personal/favicon.svg`
+
+### Skip-link reparado
+
+- `src/pages/index.astro`: `<main id="main-content">`
+- `src/pages/404.astro`: `<div id="main-content">` y enlace "Volver al inicio" usa `withBase('')`
+
+### Archivos modificados
+
+- `astro.config.mjs`
+- `src/config/site.ts`
+- `src/data/portfolio.ts`
+- `src/layouts/BaseLayout.astro`
+- `src/components/discord/DiscordProfileCard.astro`
+- `src/components/portfolio/ProjectCard.astro`
+- `src/components/portfolio/CertificateCard.astro`
+- `src/pages/index.astro`
+- `src/pages/404.astro`
+
+### Archivos creados
+
+- `src/lib/paths.ts`
+
+### Comandos ejecutados
+
+```bash
+npm run check   # 0 errors, 0 warnings, 0 hints
+npm run build   # 2 páginas, 0 errores, 0 JS
+```
+
+### Validación de rutas base (preview local)
+
+```
+200 http://127.0.0.1:4328/Web_Personal/
+200 http://127.0.0.1:4328/Web_Personal/favicon.svg
+200 http://127.0.0.1:4328/Web_Personal/images/profile/perfil.webp
+200 http://127.0.0.1:4328/Web_Personal/images/profile/banner.webm
+200 http://127.0.0.1:4328/Web_Personal/images/projects/logo_texdock.webp
+200 http://127.0.0.1:4328/Web_Personal/images/og-image.png
+```
+
+### Validación JSON-LD
+
+JSON-LD válido, analizado correctamente con Python: name, url, sameAs presentes.
+
+### Sin cambios visuales
+
+`git diff -- src/styles/global.css` — sin cambios. No se modificó CSS visual.
+
+### Pendientes
+
+- [ ] Crear workflow de GitHub Actions (`.github/workflows/deploy.yml`)
+- [ ] Desplegar en `https://rxltv.github.io/Web_Personal/`
+- [ ] Limpieza de archivos sin uso (componentes no utilizados, placeholders, `img/`)
+- [ ] Actualizar README para reflejar estado actual
+
+### Siguiente fase
+
+Workflow de GitHub Pages para build + deploy en rama `gh-pages`.

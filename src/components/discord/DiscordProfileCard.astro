@@ -1,5 +1,6 @@
 ---
 import { PROFILE, ROLES, SOCIAL_CONNECTIONS } from '../../data/portfolio';
+import { withBase } from '../../lib/paths';
 import RolePill from './RolePill.astro';
 import SocialConnection from './SocialConnection.astro';
 ---
@@ -20,7 +21,7 @@ import SocialConnection from './SocialConnection.astro';
       aria-hidden="true"
       class="discord-banner-video"
     >
-      <source src={PROFILE.banner} type="video/webm" />
+      <source src={withBase(PROFILE.banner)} type="video/webm" />
     </video>
   </div>
   ) : (
@@ -30,7 +31,7 @@ import SocialConnection from './SocialConnection.astro';
   <div class="discord-avatar-wrapper px-5">
     <div class="relative inline-block">
       <img
-        src={PROFILE.avatar}
+        src={withBase(PROFILE.avatar)}
         alt="Avatar de Gateux"
         width="192"
         height="192"

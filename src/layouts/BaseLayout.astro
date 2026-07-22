@@ -1,5 +1,6 @@
 ---
 import { SITE } from '../config/site';
+import { withBase, absoluteUrl } from '../lib/paths';
 import '../styles/global.css';
 
 export interface Props {
@@ -8,10 +9,30 @@ export interface Props {
 }
 
 const { title = SITE.name, description = SITE.description } = Astro.props;
-const hasUrl = Boolean(SITE.siteUrl);
-const ogImage = hasUrl
-  ? `${SITE.siteUrl}/images/og-image.png`
-  : '/images/og-image.png';
+const ogImage = absoluteUrl('images/og-image.png');
+const siteUrl = SITE.siteUrl;
+const canonical = siteUrl;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  alternateName: SITE.altName,
+  description: SITE.description,
+  url: siteUrl,
+  image: absoluteUrl('images/profile/perfil.webp'),
+  sameAs: [
+    SITE.social.youtube,
+    SITE.social.github,
+    SITE.social.linkedin,
+    SITE.social.instagram,
+  ].filter(Boolean),
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Universidad Nacional Mayor de San Marcos',
+  },
+  jobTitle: 'Docente de Matemática',
+};
 ---
 
 <!doctype html>
@@ -33,7 +54,7 @@ const ogImage = hasUrl
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    {hasUrl && <meta property="og:url" content={SITE.siteUrl} />}
+    <meta property="og:url" content={siteUrl} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -42,34 +63,14 @@ const ogImage = hasUrl
     <meta name="twitter:image" content={ogImage} />
     {SITE.twitterHandle && <meta name="twitter:site" content={`@${SITE.twitterHandle}`} />}
 
-    <!-- Canonical -->
-    {hasUrl && <link rel="canonical" href={SITE.siteUrl} />}
+    <link rel="canonical" href={canonical} />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
 
     <title>{title}</title>
 
-    <!-- JSON-LD -->
-    <script is:inline type="application/ld+json">{JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      name: SITE.name,
-      alternateName: SITE.altName,
-      description: SITE.description,
-      url: hasUrl ? SITE.siteUrl : undefined,
-      sameAs: [
-        SITE.social.youtube,
-        SITE.social.github,
-        SITE.social.linkedin,
-        SITE.social.instagram,
-      ].filter(Boolean),
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: 'Universidad Nacional Mayor de San Marcos',
-      },
-      jobTitle: 'Docente de Matemática',
-    })}</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
   </head>
   <body>
     <!-- Skip link -->

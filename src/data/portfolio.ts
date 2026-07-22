@@ -51,8 +51,8 @@ export const PROFILE = {
   pronouns: 'Ella/Elle',
   bio: 'Estudiante de Matemática y docente',
   presentation: `Estudiante de Matemática en la Universidad Nacional Mayor de San Marcos y docente con experiencia en la enseñanza de matemática a estudiantes de secundaria y nivel universitario. Desarrollo clases, materiales y prácticas orientadas a explicar conceptos de manera clara y reforzar el aprendizaje.`,
-  avatar: '/images/profile/perfil.webp',
-  banner: '/images/profile/banner.webm',
+  avatar: 'images/profile/perfil.webp',
+  banner: 'images/profile/banner.webm',
 } as const;
 
 export const ROLE_COLORS: Record<string, string> = {
@@ -104,7 +104,7 @@ export const PROJECTS: Project[] = [
     shortDesc: 'Página para aprender LaTeX',
     url: 'https://rxltv.github.io/TexDock/',
     tags: ['Astro', 'LaTeX', 'Educación'],
-    image: '/images/projects/logo_texdock.webp',
+    image: 'images/projects/logo_texdock.webp',
   },
 ];
 
